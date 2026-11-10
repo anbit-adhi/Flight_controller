@@ -1,0 +1,43 @@
+{
+  "configurations": [
+    {
+      "browse": {
+        "databaseFilename": "${workspaceFolder}/.vscode/browse.vc.db",
+        "limitSymbolsToIncludedHeaders": false
+      },
+      "includePath": [
+        "/home/anbit-adhi/ros2_ws/install/yasmin_viewer/include/**",
+        "/home/anbit-adhi/ros2_ws/install/yasmin_ros/include/**",
+        "/home/anbit-adhi/ros2_ws/install/yasmin_msgs/include/**",
+        "/home/anbit-adhi/ros2_ws/install/yasmin/include/**",
+        "/home/anbit-adhi/ros2_ws/install/vortex_utils_ros_tf/include/**",
+        "/home/anbit-adhi/ros2_ws/install/thruster_interface_auv/include/**",
+        "/home/anbit-adhi/ros2_ws/install/thrust_allocator_auv/include/**",
+        "/home/anbit-adhi/ros2_ws/install/reference_filter_dp_quat/include/**",
+        "/home/anbit-adhi/ros2_ws/install/dp_adapt_backs_controller_quat/include/**",
+        "/home/anbit-adhi/ros2_ws/install/vortex_utils_ros/include/**",
+        "/home/anbit-adhi/ros2_ws/install/vortex_cv_utils/include/**",
+        "/home/anbit-adhi/ros2_ws/install/vortex_utils/include/**",
+        "/home/anbit-adhi/ros2_ws/install/valve_subtype_resolver/include/**",
+        "/home/anbit-adhi/ros2_ws/install/pipeline_line_fitting/include/**",
+        "/home/anbit-adhi/ros2_ws/install/pipeline_image_endpoints_detector/include/**",
+        "/home/anbit-adhi/ros2_ws/install/pipeline_endpoint_position_estimator/include/**",
+        "/home/anbit-adhi/ros2_ws/install/docking_camera_yolo_direction_waypoint/include/**",
+        "/home/anbit-adhi/ros2_ws/install/vortex_msgs/include/**",
+        "/home/anbit-adhi/ros2_ws/install/vortex_cv_util_nodes/include/**",
+        "/home/anbit-adhi/ros2_ws/install/transit_starter/include/**",
+        "/home/anbit-adhi/ros2_ws/install/transit_msgs/include/**",
+        "/home/anbit-adhi/ros2_ws/install/stonefish_ros2/include/**",
+        "/home/anbit-adhi/ros2_ws/install/image_filtering/include/**",
+        "/opt/ros/humble/include/**",
+        "/usr/include/**"
+      ],
+      "name": "ros2",
+      "intelliSenseMode": "gcc-x64",
+      "compilerPath": "/usr/bin/gcc",
+      "cStandard": "gnu11",
+      "cppStandard": "c++17"
+    }
+  ],
+  "version": 4
+}

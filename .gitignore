@@ -1,0 +1,11 @@
+# ESP-IDF build output
+build/
+compile_commands.json
+
+# Active board config; sdkconfig.defaults is the checked-in source of truth.
+sdkconfig
+sdkconfig.old
+
+# Managed component cache (idf_component.yml dependencies)
+managed_components/
+dependencies.lock
