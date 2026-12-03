@@ -20,14 +20,14 @@ extern "C" void app_main() {
 
   falco::sensor::Icm42688 imu(bsp::SPI_HOST, bsp::IMU_CS, 1'000'000);
   ESP_ERROR_CHECK(imu.init());
+  printf("Calibrating gyro, keep still...\n");
+  imu.calibrate_gyro();
 
   while (true) {
-    int16_t raw[6];
-    imu.read_raw(raw);
-
-    printf("acc %6d %6d %6d | gyro %6d %6d %6d\n", raw[0], raw[1], raw[2],
-           raw[3], raw[4], raw[5]);
-
+    falco::sensor::ImuSample s;
+    imu.read(s);
+    printf("acc %7.3f %7.3f %7.3f m/s2 | gyro %7.3f %7.3f %7.3f rad/s\n",
+           s.accel[0], s.accel[1], s.accel[2], s.gyro[0], s.gyro[1], s.gyro[2]);
     vTaskDelay(pdMS_TO_TICKS(100));
   }
 }

@@ -6,6 +6,7 @@
 
 #include <cstdio>
 
+#include "esp_rom_sys.h"
 #include "freertos/FreeRTOS.h"
 #include "freertos/task.h"
 
@@ -37,11 +38,13 @@ esp_err_t Icm42688::init() {
   }
 
   uint8_t who = read_reg(REG_WHO_AM_I);
-  printf("WHO_AM_I = 0x%02X (expect 0x%02X)\n", who, WHO_AM_I_VALUE);
   if (who != WHO_AM_I_VALUE) {
     printf("ICM-42688-P not found — check wiring, CS pin, power\n");
     return ESP_ERR_NOT_FOUND;
   }
+
+  write_reg(REG_GYRO_CONFIG0, 0x06);
+  write_reg(REG_ACCEL_CONFIG0, 0x06);
 
   write_reg(REG_PWR_MGMT0, 0x0F);
   vTaskDelay(pdMS_TO_TICKS(50));
@@ -116,6 +119,36 @@ void Icm42688::read_raw(int16_t raw[6]) {
   for (size_t n = 0; n < 6; n++) {
     raw[n] = combine(bytes[2 * n], bytes[2 * n + 1]);
   }
+}
+
+void Icm42688::read(ImuSample &out) {
+  int16_t raw[6];
+  read_raw(raw);
+
+  for (size_t i = 0; i < 3; i++) {
+    out.accel[i] = raw[i] / ACCEL_LSB_PER_G * GRAVITY;
+    out.gyro[i] = raw[i + 3] / GYRO_LSB_PER_DPS * DEG_TO_RAD - gyro_bias_[i];
+  }
+}
+
+void Icm42688::calibrate_gyro(size_t samples) {
+  float sum[3] = {};
+
+  for (size_t n = 0; n < samples; n++) {
+    int16_t raw[6];
+    read_raw(raw);
+    for (size_t i = 0; i < 3; i++) {
+      sum[i] += raw[i + 3] / GYRO_LSB_PER_DPS * DEG_TO_RAD;
+    }
+    esp_rom_delay_us(1000);
+  }
+
+  for (size_t i = 0; i < 3; i++) {
+    gyro_bias_[i] = sum[i] / static_cast<float>(samples);
+  }
+
+  printf("Gyro bias: %.4f %.4f %.4f rad/s\n", gyro_bias_[0], gyro_bias_[1],
+         gyro_bias_[2]);
 }
 
 } // namespace falco::sensor

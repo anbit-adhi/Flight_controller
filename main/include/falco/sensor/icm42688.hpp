@@ -1,4 +1,4 @@
-/**
+/* *
  * @file icm42688.hpp
  * @brief Public interface of the ICM-42688-P SPI driver.
  */
@@ -12,6 +12,12 @@
 #include "esp_err.h"
 
 namespace falco::sensor {
+
+/** @brief One IMU sample in SI units, sensor frame. */
+struct ImuSample {
+  float accel[3]; ///< m/s², {x, y, z}
+  float gyro[3];  ///< rad/s, {x, y, z}
+};
 
 class Icm42688 {
 public:
@@ -30,15 +36,33 @@ public:
    *  @param raw Filled as {ax, ay, az, gx, gy, gz} in raw counts. */
   void read_raw(int16_t raw[6]);
 
+  /** @brief Read the latest sample, scaled to SI units.
+   *  @param out Receives acceleration in m/s² and angular rate in rad/s. */
+  void read(ImuSample &out);
+
+  /** @brief Measure the gyro bias by averaging samples. The board must be
+   * still.
+   *  @param samples Number of samples to average (500 at 1 kHz ≈ 0.5 s). */
+  void calibrate_gyro(size_t samples = 500);
+
 private:
   static constexpr uint8_t REG_ACCEL_DATA_X1 = 0x1F;
   static constexpr uint8_t REG_PWR_MGMT0 = 0x4E;
   static constexpr uint8_t REG_WHO_AM_I = 0x75;
   static constexpr uint8_t WHO_AM_I_VALUE = 0x47;
 
+  static constexpr uint8_t REG_GYRO_CONFIG0 = 0x4F;
+  static constexpr uint8_t REG_ACCEL_CONFIG0 = 0x50;
+
+  static constexpr float ACCEL_LSB_PER_G = 2048.0f;
+  static constexpr float GYRO_LSB_PER_DPS = 16.4f;
+  static constexpr float GRAVITY = 9.80665f;
+  static constexpr float DEG_TO_RAD = 3.14159265f / 180.0f;
+
   const spi_host_device_t host_;
   const gpio_num_t cs_;
   const int clock_hz_;
+  float gyro_bias_[3] = {};
 
   spi_device_handle_t handle_ = nullptr;
 
